@@ -121,7 +121,7 @@ export default function ProfileView({ userId, children }: { userId: string; chil
         <ul className={"grid grid-cols-2 gap-2 " + (groups.length === 5 ? "sm:grid-cols-5" : "sm:grid-cols-4")}>
           {groups.map((group) => (
             <li key={group.id}>
-              <a href={"#" + group.id} className="flex items-baseline justify-between gap-2 rounded-md border border-line bg-card px-3 py-2 hover:border-ink">
+              <a href={"#" + group.id} className="flex items-baseline justify-between gap-2 rounded-xl border border-line bg-card px-3.5 py-2.5 shadow-soft hover:border-ink/40">
                 <span className="font-semibold">{group.name}</span>
                 <span className="text-right tabular-nums text-muted">{group.count}</span>
               </a>

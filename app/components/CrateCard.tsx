@@ -7,7 +7,7 @@ export default function CrateCard({ crate, href }: { crate: Crate; href?: string
   return (
     <Link
       href={href || "/crates/" + crate._id}
-      className="group flex flex-col rounded-lg border border-line bg-card p-4 hover:border-ink"
+      className="group flex flex-col rounded-2xl border border-line bg-card p-4 shadow-soft transition hover:-translate-y-0.5 hover:border-ink/30 hover:shadow-lift"
     >
       <div className="mb-3 grid grid-cols-4 gap-1">
         {covers.map((item) => (
@@ -18,7 +18,7 @@ export default function CrateCard({ crate, href }: { crate: Crate; href?: string
             alt={"Cover of " + item.album.title}
             width={100}
             height={100}
-            className="aspect-square w-full rounded object-cover"
+            className="aspect-square w-full rounded-lg object-cover"
           />
         ))}
         {covers.length === 0 && <div className="col-span-4 rounded bg-paper py-6 text-center text-sm text-muted">No albums yet</div>}

@@ -15,7 +15,7 @@ export default function PrivacyBanner() {
     setShow(false);
   };
   return (
-    <div role="region" aria-label="Privacy notice" className="sticky bottom-0 border-t border-ink bg-ink text-paper">
+    <div role="region" aria-label="Privacy notice" className="sticky bottom-0 z-40 border-t border-ink bg-ink/95 text-paper backdrop-blur">
       <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:px-6">
         <p className="flex-1 text-sm">
           We use one cookie to keep you logged in and we only store what you type into your profile, notes and crates.

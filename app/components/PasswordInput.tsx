@@ -32,7 +32,7 @@ export default function PasswordInput({
         />
         <button
           type="button"
-          className="shrink-0 cursor-pointer rounded-md border border-line bg-card px-3 text-sm font-semibold hover:border-ink"
+          className="shrink-0 cursor-pointer rounded-xl border border-line bg-card px-3.5 text-sm font-semibold hover:border-ink/50"
           onClick={() => setShow(!show)}
           aria-pressed={show}
         >

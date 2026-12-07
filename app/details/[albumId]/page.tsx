@@ -160,17 +160,24 @@ function Details() {
         {from ? "← Back to results for " + from : "← Back to search"}
       </Link>
 
-      <section className="flex flex-col gap-6 md:flex-row">
+      <section className="relative flex flex-col gap-6 overflow-hidden rounded-3xl border border-line bg-card p-5 shadow-soft sm:p-8 md:flex-row">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={bigArtwork(album.artworkUrl, 300)}
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full scale-125 object-cover opacity-25 blur-3xl"
+        />
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={bigArtwork(album.artworkUrl)}
           alt={"Cover of " + album.title}
           width={320}
           height={320}
-          className="aspect-square w-full max-w-xs self-center rounded-lg border border-line object-cover md:self-start"
+          className="relative aspect-square w-full max-w-xs self-center rounded-2xl object-cover shadow-lift md:self-start"
         />
-        <div className="min-w-0 flex-1">
-          <h1 className="break-words text-3xl sm:text-4xl">{album.title}</h1>
+        <div className="relative min-w-0 flex-1">
+          <h1 className="break-words text-3xl leading-tight sm:text-5xl">{album.title}</h1>
           <p className="mt-1 text-xl text-muted">{album.artist}</p>
           <p className="mt-3 flex flex-wrap items-center gap-2">
             {stats.reviewCount > 0 ? (
@@ -274,7 +281,7 @@ function Details() {
                 {[1, 2, 3, 4, 5].map((value) => (
                   <label
                     key={value}
-                    className={"cursor-pointer rounded-md border px-3 py-2 text-lg " + (value <= rating ? "border-gold bg-gold/10 text-gold" : "border-line text-muted")}
+                    className={"cursor-pointer rounded-xl border px-3 py-2 text-lg hover:border-gold " + (value <= rating ? "border-gold bg-gold/10 text-gold" : "border-line text-muted")}
                   >
                     <input
                       type="radio"

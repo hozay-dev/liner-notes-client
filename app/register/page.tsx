@@ -91,7 +91,7 @@ function Register() {
           {ROLES.map((role) => (
             <label
               key={role.value}
-              className={"flex cursor-pointer gap-3 rounded-md border p-3 " + (form.role === role.value ? "border-ink bg-paper" : "border-line")}
+              className={"flex cursor-pointer gap-3 rounded-xl border p-3.5 hover:border-ink/50 " + (form.role === role.value ? "border-ink bg-paper" : "border-line")}
             >
               <input
                 type="radio"

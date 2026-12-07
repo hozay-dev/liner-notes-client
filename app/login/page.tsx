@@ -84,7 +84,7 @@ function Login() {
             <li key={account.username}>
               <button
                 type="button"
-                className="flex w-full cursor-pointer flex-wrap items-center justify-between gap-x-3 rounded-md border border-line bg-paper px-3 py-2 text-left text-sm hover:border-ink"
+                className="flex w-full cursor-pointer flex-wrap items-center justify-between gap-x-3 rounded-xl border border-line bg-paper px-3.5 py-2.5 text-left text-sm hover:border-ink/50"
                 onClick={() => {
                   setUsername(account.username);
                   setPassword(account.password);

@@ -12,6 +12,7 @@ import ReviewItem from "./components/ReviewItem";
 import CrateCard from "./components/CrateCard";
 import UserChip from "./components/UserChip";
 import AlbumCard from "./components/AlbumCard";
+import { bigArtwork } from "./services/format";
 import { btn, btnGhost, card, sectionTitle } from "./components/ui";
 
 type Counts = { users: number; albums: number; reviews: number; crates: number };
@@ -54,19 +55,28 @@ export default function Home() {
     }
   }, [currentUser]);
 
+  // six different covers for the top of the page
+  const covers = reviews
+    .map((review) => review.album)
+    .filter((album, index, list) => album && list.findIndex((other) => other && other._id === album._id) === index)
+    .slice(0, 6);
+
   return (
-    <div className="flex flex-col gap-10">
-      <section className="rounded-xl bg-ink px-5 py-8 text-paper sm:px-10 sm:py-12">
+    <div className="flex flex-col gap-12">
+      <section className="relative grid items-center gap-8 overflow-hidden rounded-3xl bg-ink px-5 py-9 text-paper shadow-lift sm:px-10 sm:py-14 lg:grid-cols-[3fr_2fr]">
+        <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-label/40 blur-3xl" />
+        <div aria-hidden="true" className="pointer-events-none absolute -bottom-32 left-1/3 h-72 w-72 rounded-full bg-gold/25 blur-3xl" />
+        <div className="relative">
         {currentUser ? (
-          <h1 className="text-3xl sm:text-4xl">Welcome back, {currentUser.firstName || currentUser.username}</h1>
+          <h1 className="text-4xl leading-[1.05] sm:text-5xl">Welcome back, {currentUser.firstName || currentUser.username}</h1>
         ) : (
-          <h1 className="max-w-2xl text-3xl sm:text-5xl">Remember every album you listen to</h1>
+          <h1 className="max-w-2xl text-4xl leading-[1.05] sm:text-6xl">Remember every album you listen to</h1>
         )}
-        <p className="mt-3 max-w-2xl text-paper/80">
+        <p className="mt-4 max-w-xl text-lg text-paper/75">
           Search any album, write a quick note about it, save the ones you want to come back to, and follow people
           whose taste you trust. Curators put together crates, which are lists of albums with a line about each pick.
         </p>
-        <div className="mt-6 max-w-2xl text-ink">
+        <div className="mt-7 max-w-xl rounded-2xl bg-white/10 p-2 text-ink ring-1 ring-white/15 backdrop-blur">
           <SearchForm />
         </div>
         {!currentUser && !loading && (
@@ -78,12 +88,27 @@ export default function Home() {
             when you want to write a note or save something.
           </p>
         )}
+        </div>
+        {/* covers from the latest notes, just for looks */}
+        <div aria-hidden="true" className="relative hidden rotate-3 grid-cols-3 gap-3 lg:grid">
+          {covers.map((album, index) => (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              key={album._id}
+              src={bigArtwork(album.artworkUrl, 300)}
+              alt=""
+              width={160}
+              height={160}
+              className={"aspect-square w-full rounded-xl object-cover shadow-lift ring-1 ring-white/10 " + (index % 3 === 1 ? "translate-y-4" : "")}
+            />
+          ))}
+        </div>
       </section>
 
       {currentUser && currentUser.role === "ADMIN" && counts && (
         <section aria-labelledby="admin-heading" className={card}>
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 id="admin-heading" className="text-xl">Site numbers</h2>
+            <h2 id="admin-heading" className="text-2xl">Site numbers</h2>
             <Link href="/admin" className={btn}>
               Open the admin page
             </Link>
@@ -95,7 +120,7 @@ export default function Home() {
               ["Albums logged", counts.albums],
               ["Published crates", counts.crates],
             ].map(([name, value]) => (
-              <div key={name} className="rounded-md bg-paper p-3">
+              <div key={name} className="rounded-xl bg-paper p-4">
                 <dt className="text-sm text-muted">{name}</dt>
                 <dd className="text-right text-2xl font-extrabold tabular-nums">{value}</dd>
               </div>
@@ -107,7 +132,7 @@ export default function Home() {
       {currentUser && currentUser.role === "CURATOR" && (
         <section aria-labelledby="studio-heading">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-            <h2 id="studio-heading" className="text-xl">Your crates</h2>
+            <h2 id="studio-heading" className="text-2xl">Your crates</h2>
             <Link href="/studio" className={btn}>
               Go to the studio
             </Link>
@@ -192,7 +217,7 @@ export default function Home() {
 
       <section aria-labelledby="crates-heading">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-          <h2 id="crates-heading" className="text-xl">Newest crates</h2>
+          <h2 id="crates-heading" className="text-2xl">Newest crates</h2>
           <Link href="/crates" className={btnGhost}>
             See all crates
           </Link>

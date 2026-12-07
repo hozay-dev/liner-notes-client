@@ -52,10 +52,10 @@ export default function CratePage() {
         <ol className="mt-6 flex flex-col gap-3">
           {items.map((item, index) => (
             <li key={item.album._id}>
-              <Link href={"/details/" + item.album._id} className="group flex items-center gap-3 rounded-lg border border-line bg-card p-3 hover:border-ink sm:gap-4">
+              <Link href={"/details/" + item.album._id} className="group flex items-center gap-3 rounded-2xl border border-line bg-card p-3 shadow-soft transition hover:-translate-y-0.5 hover:border-ink/30 hover:shadow-lift sm:gap-4">
                 <span className="w-6 shrink-0 text-right text-lg font-extrabold tabular-nums text-muted">{index + 1}</span>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={bigArtwork(item.album.artworkUrl, 200)} alt={"Cover of " + item.album.title} width={80} height={80} className="h-16 w-16 shrink-0 rounded object-cover sm:h-20 sm:w-20" />
+                <img src={bigArtwork(item.album.artworkUrl, 200)} alt={"Cover of " + item.album.title} width={80} height={80} className="h-16 w-16 shrink-0 rounded-lg object-cover sm:h-20 sm:w-20" />
                 <span className="min-w-0 flex-1">
                   <span className="block font-bold leading-snug group-hover:text-label">{item.album.title}</span>
                   <span className="block text-sm text-muted">

@@ -54,7 +54,7 @@ function Search() {
               <li key={example}>
                 <Link
                   href={"/search?criteria=" + encodeURIComponent(example)}
-                  className="block rounded-full border border-line bg-card px-4 py-2 text-sm font-semibold hover:border-ink"
+                  className="block rounded-full border border-line bg-card px-4 py-2 text-sm font-semibold shadow-soft hover:border-ink/40"
                 >
                   {example}
                 </Link>

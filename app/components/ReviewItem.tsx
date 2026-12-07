@@ -17,7 +17,7 @@ export default function ReviewItem({
   children?: React.ReactNode;
 }) {
   return (
-    <li className="flex gap-3 rounded-lg border border-line bg-card p-3 sm:gap-4 sm:p-4">
+    <li className="flex gap-3 rounded-2xl border border-line bg-card p-3 shadow-soft sm:gap-4 sm:p-4">
       {showAlbum && review.album && (
         <Link href={"/details/" + review.album._id} className="shrink-0">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -26,7 +26,7 @@ export default function ReviewItem({
             alt={"Cover of " + review.album.title}
             width={72}
             height={72}
-            className="h-16 w-16 rounded object-cover sm:h-[72px] sm:w-[72px]"
+            className="h-16 w-16 rounded-lg object-cover shadow-sm sm:h-[72px] sm:w-[72px]"
           />
         </Link>
       )}

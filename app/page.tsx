@@ -237,6 +237,37 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      {/* who made this and where the code is */}
+      <section aria-labelledby="team-heading" className={card}>
+        <h2 id="team-heading" className="text-2xl">Team</h2>
+        <dl className="mt-3 grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <dt className="text-sm text-muted">Name</dt>
+            <dd className="font-bold">Jose Diaz</dd>
+          </div>
+          <div>
+            <dt className="text-sm text-muted">Section</dt>
+            <dd className="font-bold">CS5610 section 09 (online)</dd>
+          </div>
+          <div>
+            <dt className="text-sm text-muted">Client repo</dt>
+            <dd>
+              <a href="https://github.com/hozay-dev/liner-notes-client" className="font-semibold text-label underline break-words">
+                github.com/hozay-dev/liner-notes-client
+              </a>
+            </dd>
+          </div>
+          <div>
+            <dt className="text-sm text-muted">Server repo</dt>
+            <dd>
+              <a href="https://github.com/hozay-dev/liner-notes-server" className="font-semibold text-label underline break-words">
+                github.com/hozay-dev/liner-notes-server
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </section>
     </div>
   );
 }
